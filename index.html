@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0B1F3A" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131315" media="(prefers-color-scheme: dark)" />
+    <meta name="format-detection" content="telephone=yes" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Nivesh by Radhe — Financial Education, Calculators &amp; Reminders</title>
+    <meta name="description" content="Financial education, educational goal calculators, and policy premium reminders for families in Kanpur, Uttar Pradesh." />
+    <meta property="og:title" content="Nivesh by Radhe — Financial Education, Calculators &amp; Reminders" />
+    <meta property="og:description" content="Financial education, educational goal calculators, and policy premium reminders for families in Kanpur, Uttar Pradesh." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@700;900&family=Poppins:wght@400;500;600&family=Spline+Sans+Mono:wght@500&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@700;900&family=Poppins:wght@400;500;600&family=Spline+Sans+Mono:wght@500&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@700;900&family=Poppins:wght@400;500;600&family=Spline+Sans+Mono:wght@500&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('nivesh-theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body transition-colors duration-state-change ease-state-change">
+    <div id="root"></div>
+    <noscript>
+      <div style="padding:24px;font-family:sans-serif;max-width:640px;margin:0 auto;">
+        <h1>Nivesh by Radhe — Kanpur, Uttar Pradesh</h1>
+        <p>Please enable JavaScript to use the interactive calculators, learning tabs, and chat assistant. You can reach Radhe directly on WhatsApp at +91 95698 62667.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

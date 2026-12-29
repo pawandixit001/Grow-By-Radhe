@@ -1,0 +1,6 @@
+{
+  "name": "Nivesh by Radhe",
+  "description": "Financial education, educational goal calculators, and policy premium reminders for families in Kanpur and Uttar Pradesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

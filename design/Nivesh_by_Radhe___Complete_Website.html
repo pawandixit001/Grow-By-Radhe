@@ -1,0 +1,1002 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nivesh by Radhe — Financial Education, Calculators &amp; Reminders</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fe74aa8b3cf5d269===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'whatsapp': '#128C7E',
+        'on-whatsapp': '#121212',
+        'positive': '#15803D',
+        'negative': '#B91C1C',
+        'positive-dark': '#4ADE80',
+        'negative-dark': '#F87171',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F314D',
+        'light-on-primary-container': '#D6E3FF',
+        'light-secondary': '#585E6C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE2F2',
+        'light-on-secondary-container': '#1F314D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EA',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C4C6CE',
+        'dark-primary': '#B5C7EA',
+        'dark-on-primary': '#1F314D',
+        'dark-primary-container': '#0B1F3A',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#C1C6D7',
+        'dark-on-secondary': '#2A303D',
+        'dark-secondary-container': '#434956',
+        'dark-on-secondary-container': '#E4E2E5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#131315',
+        'dark-on-background': '#E4E2E5',
+        'dark-surface': '#131315',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#292A2C',
+        'dark-on-surface': '#E4E2E5',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Lato"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '900' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nivesh-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex flex-col bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background pb-20 md:pb-0">
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="px-page-margin md:px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm max-w-5xl mx-auto w-full">
+        <a href="#home" class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Nivesh by Radhe</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Kanpur, Uttar Pradesh</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle" type="button" aria-label="Switch to dark theme" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md min-h-[44px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+            <span id="theme-toggle-label" class="hidden sm:inline" data-design-text-token="label-sm">Dark</span>
+          </button>
+          <!-- COMPONENT: button-with-icon -->
+          <a href="https://wa.me/919000000000?text=Namaste%20Radhe%2C%20I%20want%20to%20understand%20savings%20and%20insurance." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[44px] rounded bg-whatsapp text-on-whatsapp font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+      <nav aria-label="Primary navigation" class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-page-margin md:px-gutter-lg">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center gap-x-gutter-md md:gap-x-gutter-lg gap-y-gutter-xs py-gutter-xs">
+          <a href="#home" class="nav-link font-label text-label-sm text-light-primary dark:text-dark-primary underline underline-offset-4 py-gutter-xs" data-design-text-token="label-sm">Home</a>
+          <a href="#learn" class="nav-link font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary py-gutter-xs" data-design-text-token="label-sm">Learn</a>
+          <a href="#goals" class="nav-link font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary py-gutter-xs" data-design-text-token="label-sm">Goals</a>
+          <a href="#calculators" class="nav-link font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary py-gutter-xs" data-design-text-token="label-sm">Calculators</a>
+          <a href="#reminders" class="nav-link font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary py-gutter-xs" data-design-text-token="label-sm">Reminders</a>
+          <a href="#contact" class="nav-link font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary py-gutter-xs" data-design-text-token="label-sm">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+
+      <!-- ================================================================= -->
+      <!-- SECTION 1: HOME                                                   -->
+      <!-- ================================================================= -->
+      <div id="home" class="scroll-mt-28">
+        <!-- Informational Market Ticker Strip -->
+        <section aria-label="Informational market snapshot" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin md:px-gutter-lg py-gutter-sm">
+          <div class="max-w-5xl mx-auto flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Market Snapshot</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Delayed / Informational only</span>
+            </div>
+            <div class="grid grid-cols-3 lg:grid-cols-6 gap-gutter-xs">
+              <div class="bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-sm py-gutter-xs">
+                <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Nifty 50</div>
+                <div class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">24,180</div>
+                <div class="font-mono text-label-sm text-positive dark:text-positive-dark tabular-nums" data-design-text-token="label-sm">+0.42%</div>
+              </div>
+              <div class="bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-sm py-gutter-xs">
+                <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Sensex</div>
+                <div class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">79,540</div>
+                <div class="font-mono text-label-sm text-positive dark:text-positive-dark tabular-nums" data-design-text-token="label-sm">+0.38%</div>
+              </div>
+              <div class="bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-sm py-gutter-xs">
+                <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Bank Nifty</div>
+                <div class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">51,820</div>
+                <div class="font-mono text-label-sm text-negative dark:text-negative-dark tabular-nums" data-design-text-token="label-sm">-0.15%</div>
+              </div>
+              <div class="bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-sm py-gutter-xs">
+                <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">LIC</div>
+                <div class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">Rs. 912</div>
+              </div>
+              <div class="bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-sm py-gutter-xs">
+                <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">USD / INR</div>
+                <div class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">Rs. 84.90</div>
+              </div>
+              <div class="bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded px-gutter-sm py-gutter-xs">
+                <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Gold (10g)</div>
+                <div class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">Rs. 76,450</div>
+              </div>
+            </div>
+            <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+              Also tracked: Reliance, TCS, HDFC Bank. Data is delayed and for educational awareness only — not investment advice.
+            </p>
+          </div>
+        </section>
+
+        <!-- Hero Section -->
+        <section class="bg-light-surface dark:bg-dark-surface px-page-margin md:px-gutter-lg py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="max-w-5xl mx-auto flex flex-col gap-gutter-md">
+            <h1 class="font-display text-display-lg-mobile md:text-headline-lg lg:text-display-lg text-light-primary dark:text-dark-primary text-balance max-w-3xl" data-design-text-token="display-lg-mobile">
+              Clear financial education for families in Kanpur and Uttar Pradesh.
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Understand your existing LIC policies, learn how mutual fund SIPs work, and plan for your children&#39;s education with simple, honest guidance.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <a href="#calculators" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-secondary">
+                <span data-design-text-token="label-lg">Try Goal Calculators</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="#learn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                <span data-design-text-token="label-lg">Learn Insurance &amp; SIP Basics</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Three Audience Segments -->
+        <section class="bg-light-surface-container-low dark:bg-dark-surface-container-low px-page-margin md:px-gutter-lg py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-md">
+                Built for every stage of family life
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+                Whether you run a shop in Kanpur, teach in Hamirpur, or manage farm income in Banda, start with what matters to your family.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+              <!-- Segment 2 Prioritized First -->
+              <!-- COMPONENT: card-action -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="title-lg">Parents &amp; LIC Policyholders (Age 35–50)</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Policy Clarity &amp; Children&#39;s Education</p>
+                </header>
+                <div class="flex-1">
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Already have an LIC policy but unsure about due dates, lapsed status, or maturity value? Get clear explanations and free due-date reminders.
+                  </p>
+                </div>
+                <footer>
+                  <a href="#reminders" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-secondary">
+                    <span data-design-text-token="label-lg">Set Policy Reminder</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </article>
+
+              <!-- Segment 1 -->
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="title-lg">Young Earners (Age 25–35)</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Start Learning from Rs. 500/month</p>
+                </header>
+                <div>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Understand how mutual fund SIPs differ from fixed deposits and why long-term discipline matters more than timing the market.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Segment 3 -->
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="title-lg">Approaching Retirement (Age 50–60)</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Safety &amp; Regular Income Awareness</p>
+                </header>
+                <div>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Compare post-retirement income options, inflation risks, and how to protect your family savings from scams or lock-in surprises.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Local Trust Section -->
+        <section class="bg-light-surface dark:bg-dark-surface px-page-margin md:px-gutter-lg py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="max-w-5xl mx-auto flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-md">
+              Local presence in Kanpur, plain language in Hindi
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Website guides are written in simple English. When you call, message on WhatsApp, or meet in Kanpur and nearby areas, we explain everything in Hindi and Bundelkhandi.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[22px]" aria-hidden="true">verified_user</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Education First, No Pressure</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">We are currently in our pre-licence educational stage and do not sell products or promise fixed market returns.</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[22px]" aria-hidden="true">lock</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Privacy-Safe Forms</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">We never ask for PAN, Aadhaar, OTPs, or bank account details on this website.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 2: LEARN                                                  -->
+      <!-- ================================================================= -->
+      <section id="learn" class="scroll-mt-28 bg-light-surface-container-low dark:bg-dark-surface-container-low px-page-margin md:px-gutter-lg py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-lg">
+              Simple guides to Insurance and Mutual Funds
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              No confusing jargon. Learn how life insurance policies and mutual fund SIPs actually work before you make any decision.
+            </p>
+          </div>
+
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-lg">
+            <div role="tablist" aria-label="Learning topics" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant max-w-md">
+              <button role="tab" id="tab-insurance" aria-selected="true" aria-controls="panel-insurance" tabindex="0" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+                <span data-design-text-token="label-lg">Insurance</span>
+              </button>
+              <button role="tab" id="tab-mf" aria-selected="false" aria-controls="panel-mf" tabindex="-1" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-sm py-gutter-xs rounded bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">savings</span>
+                <span data-design-text-token="label-lg">Mutual Funds</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Insurance & LIC Basics -->
+            <div role="tabpanel" id="panel-insurance" aria-labelledby="tab-insurance" tabindex="0" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Term Insurance vs. Endowment Policy</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Suraksha vs. Bachat (Hindi / Hinglish)</p>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  A <strong>Term Plan</strong> is pure family protection: if something happens to the earning member, the family gets a large cover (like Rs. 50,00,000) for a low yearly premium. There is no money back if you survive the term.
+                </p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  An <strong>Endowment Policy</strong> mixes life cover with long-term savings, so the premium is higher and the cover is smaller, with a lump sum paid at maturity.
+                </p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">What Happens If You Miss a Premium?</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Grace Period, Lapsed &amp; Paid-Up Policies</p>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Most policies give a 15 to 30-day grace period after the due date. If missed for longer, the policy lapses. If you paid premiums for at least 2–3 years (depending on policy rules), it may become &#34;Paid-Up&#34; with reduced benefits instead of losing everything.
+                </p>
+              </article>
+
+              <div class="md:col-span-2 p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">Official LIC Resources</span>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Nivesh by Radhe is not an LIC branch or agent. Always verify policy status or pay premiums directly on the official LIC of India portal (licindia.in).
+                </p>
+              </div>
+            </div>
+
+            <!-- Panel 2: Mutual Funds, SIPs & ETFs -->
+            <div role="tabpanel" id="panel-mf" aria-labelledby="tab-mf" tabindex="0" hidden class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">What is a Mutual Fund &amp; SIP?</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Local Shopkeeper Example</p>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  A <strong>Mutual Fund</strong> pools money from many families and invests in a basket of companies or bonds managed by professionals. An <strong>SIP (Systematic Investment Plan)</strong> is simply a habit of putting a fixed amount—like Rs. 500 or Rs. 2,000—every month, just like setting aside daily shop earnings.
+                </p>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">What are ETFs (Exchange Traded Funds)?</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Index Tracking Basics</p>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  An ETF tracks a market index like the Nifty 50 or Gold prices and trades on the stock exchange. Unlike regular mutual funds, ETFs require a Demat account.
+                </p>
+              </article>
+
+              <div class="md:col-span-2 p-gutter-md rounded-lg bg-light-error-container dark:bg-dark-error-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-error-container dark:text-dark-on-error-container" data-design-text-token="label-lg">Market Risk Note</span>
+                <p class="font-body text-body-md text-light-on-error-container dark:text-dark-on-error-container" data-design-text-token="body-md">
+                  Mutual funds and ETFs do not offer guaranteed or fixed returns. Values go up and down with the market, so only invest money you do not need for the next 5+ years.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 3: GOAL PLANNING                                          -->
+      <!-- ================================================================= -->
+      <section id="goals" class="scroll-mt-28 bg-light-surface dark:bg-dark-surface px-page-margin md:px-gutter-lg py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-lg">
+              Plan for your family&#39;s real milestones
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Understand how inflation affects future costs and why separating emergency savings from long-term goals protects your household.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Children's Education -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="title-lg">Children&#39;s Higher Education</h3>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Plan 10–15 Years Ahead</p>
+              </header>
+              <div class="flex-1 flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  College fees in Kanpur or Lucknow rise faster than general prices. A degree that costs Rs. 4,00,000 today can cost much more in 12 years.
+                </p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Starting small monthly savings early helps reduce the burden of taking high-interest education loans later.
+                </p>
+              </div>
+              <footer>
+                <a href="#calculators" data-open-calc="tab-child" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-secondary">
+                  <span data-design-text-token="label-lg">Estimate Education Goal</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Retirement Income -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="title-lg">Retirement Income Awareness</h3>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">For Employees, Farmers &amp; Business Owners</p>
+              </header>
+              <div class="flex-1 flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  After age 60, monthly household and medical expenses continue. Relying only on cash at home loses value over time due to inflation.
+                </p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Learn how to balance safe bank/government schemes with steady withdrawal planning so you stay financially independent.
+                </p>
+              </div>
+              <footer>
+                <a href="#calculators" data-open-calc="tab-retire" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-secondary">
+                  <span data-design-text-token="label-lg">Estimate Retirement Corpus</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Family Emergency Fund -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full md:col-span-2 lg:col-span-1 bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="title-lg">Family Emergency Fund First</h3>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Before Any Market Investment</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Every family should keep 6 months of basic household expenses in a safe bank savings account or FD so you never have to break a long-term plan during a medical or household emergency.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 4: EDUCATIONAL GOAL CALCULATORS                           -->
+      <!-- ================================================================= -->
+      <section id="calculators" class="scroll-mt-28 bg-light-surface-container-low dark:bg-dark-surface-container-low px-page-margin md:px-gutter-lg py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-lg">
+              Educational Goal Calculators
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Test different monthly amounts in Indian Rupees. All numbers shown are mathematical illustrations only — not guaranteed returns.
+            </p>
+          </div>
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-lg">
+            <div role="tablist" aria-label="Calculator sections" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant max-w-lg">
+              <button role="tab" id="tab-sip" aria-selected="true" aria-controls="panel-sip" tabindex="0" class="min-h-[44px] px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">SIP</span>
+              </button>
+              <button role="tab" id="tab-child" aria-selected="false" aria-controls="panel-child" tabindex="-1" class="min-h-[44px] px-gutter-sm py-gutter-xs rounded bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+                <span data-design-text-token="label-lg">Education</span>
+              </button>
+              <button role="tab" id="tab-retire" aria-selected="false" aria-controls="panel-retire" tabindex="-1" class="min-h-[44px] px-gutter-sm py-gutter-xs rounded bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+                <span data-design-text-token="label-lg">Retirement</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: SIP Calculator -->
+            <div role="tabpanel" id="panel-sip" aria-labelledby="tab-sip" tabindex="0" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+              <div class="lg:col-span-7 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">SIP Illustration Calculator</h3>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Monthly Saving (Rs.)</span>
+                  <input id="sip-monthly" type="number" min="500" step="500" value="2000" inputmode="numeric" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Time Period (Years)</span>
+                  <input id="sip-years" type="number" min="1" max="40" value="10" inputmode="numeric" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Assumed Annual Rate (% p.a.)</span>
+                  <input id="sip-rate" type="number" min="1" max="20" step="0.5" value="12" inputmode="decimal" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </label>
+
+                <button id="calc-sip-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-secondary">
+                  <span data-design-text-token="label-lg">Calculate Estimate</span>
+                </button>
+              </div>
+
+              <!-- SIP Result Card -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h4 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Estimated Value</h4>
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Not Guaranteed</span>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-md pt-gutter-xs">
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Total Deposited</div>
+                    <div id="sip-invested" class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">Rs. 2,40,000</div>
+                  </div>
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Estimated Total</div>
+                    <div id="sip-total" class="font-mono text-title-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="title-lg">Rs. 4,64,678</div>
+                  </div>
+                </div>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+                  Illustration only. Actual mutual fund returns fluctuate with market conditions.
+                </p>
+              </article>
+            </div>
+
+            <!-- Panel 2: Child Education Calculator -->
+            <div role="tabpanel" id="panel-child" aria-labelledby="tab-child" tabindex="0" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+              <div class="lg:col-span-7 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Children&#39;s Education Goal</h3>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Current Cost of Degree (Rs.)</span>
+                  <input id="edu-cost" type="number" min="50000" step="10000" value="500000" inputmode="numeric" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Years Until College</span>
+                  <input id="edu-years" type="number" min="2" max="25" value="12" inputmode="numeric" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Education Inflation (% p.a.)</span>
+                  <input id="edu-inf" type="number" min="3" max="15" step="0.5" value="7" inputmode="decimal" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </label>
+
+                <button id="calc-edu-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-secondary">
+                  <span data-design-text-token="label-lg">Estimate Future Cost</span>
+                </button>
+              </div>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h4 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Estimated Goal</h4>
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Illustration Only</span>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-md pt-gutter-xs">
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Future Fee Estimate</div>
+                    <div id="edu-future" class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">Rs. 11,26,096</div>
+                  </div>
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Monthly Saving (@10% est.)</div>
+                    <div id="edu-sip" class="font-mono text-title-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="title-lg">Rs. 4,072</div>
+                  </div>
+                </div>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+                  Estimated for educational awareness only. Returns and fee inflation are not guaranteed.
+                </p>
+              </article>
+            </div>
+
+            <!-- Panel 3: Retirement Calculator -->
+            <div role="tabpanel" id="panel-retire" aria-labelledby="tab-retire" tabindex="0" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+              <div class="lg:col-span-7 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Retirement Corpus Estimate</h3>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Current Monthly Expense (Rs.)</span>
+                  <input id="ret-exp" type="number" min="5000" step="1000" value="25000" inputmode="numeric" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Years to Retirement</span>
+                  <input id="ret-years" type="number" min="1" max="35" value="15" inputmode="numeric" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </label>
+
+                <button id="calc-ret-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-secondary">
+                  <span data-design-text-token="label-lg">Estimate Retirement Need</span>
+                </button>
+              </div>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h4 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Estimated Requirement</h4>
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Illustration Only</span>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-md pt-gutter-xs">
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Monthly Expense at 60 (6% inf.)</div>
+                    <div id="ret-monthly" class="font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">Rs. 59,914</div>
+                  </div>
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Suggested 20-Yr Corpus</div>
+                    <div id="ret-corpus" class="font-mono text-title-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="title-lg">Rs. 1,43,79,360</div>
+                  </div>
+                </div>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+                  Estimated for awareness only. Not a guarantee of future expenses or returns.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 5: REMINDERS & BOOKING                                    -->
+      <!-- ================================================================= -->
+      <section id="reminders" class="scroll-mt-28 bg-light-surface dark:bg-dark-surface px-page-margin md:px-gutter-lg py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-lg">
+              Premium Reminders &amp; Local Call Booking
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Never miss an insurance premium date again, or book a simple Hindi / Bundelkhandi call to understand your policy. We never ask for PAN, Aadhaar, or bank details.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-start">
+            <!-- Form 1: Policy Premium Reminder -->
+            <form id="reminder-form" class="bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="title-lg">Free Policy Premium Reminder</h3>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">We will send a friendly WhatsApp reminder before your due month.</p>
+              </header>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Your Name</span>
+                <input type="text" required placeholder="e.g. Suresh Verma" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">WhatsApp / Mobile Number</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-[20px]" aria-hidden="true">call</span>
+                  <input type="tel" required placeholder="10-digit mobile number" inputmode="numeric" class="w-full min-h-[44px] pl-11 pr-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Policy Due Month</span>
+                <select class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <option>January</option>
+                  <option>February</option>
+                  <option>March</option>
+                  <option>April</option>
+                  <option>May</option>
+                  <option>June</option>
+                  <option>July</option>
+                  <option>August</option>
+                  <option>September</option>
+                  <option>October</option>
+                  <option>November</option>
+                  <option>December</option>
+                </select>
+              </label>
+
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:opacity-90">
+                <span data-design-text-token="label-lg">Save Reminder Request</span>
+              </button>
+
+              <div id="reminder-confirm" hidden class="p-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-body-md">
+                <span data-design-text-token="body-md">Thank you. Your reminder request is noted. Radhe will confirm on WhatsApp shortly.</span>
+              </div>
+            </form>
+
+            <!-- Form 2: Appointment / Callback Booking -->
+            <form id="booking-form" class="bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="title-lg">Book an Educational Discussion</h3>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Phone call or in-person meeting in Kanpur &amp; nearby areas.</p>
+              </header>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Your Name</span>
+                <input type="text" required placeholder="e.g. Anita Devi" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Mobile Number</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-[20px]" aria-hidden="true">call</span>
+                  <input type="tel" required placeholder="10-digit mobile number" inputmode="numeric" class="w-full min-h-[44px] pl-11 pr-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Topic You Want to Understand</span>
+                <select class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <option>Understanding existing LIC policy</option>
+                  <option>Mutual fund &amp; SIP basics</option>
+                  <option>Children&#39;s education planning</option>
+                  <option>Retirement savings awareness</option>
+                </select>
+              </label>
+
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:opacity-90">
+                <span data-design-text-token="label-lg">Request Callback</span>
+              </button>
+
+              <div id="booking-confirm" hidden class="p-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-body-md">
+                <span data-design-text-token="body-md">Thank you. Your callback request is received. We will contact you in Hindi / Bundelkhandi.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 6: ABOUT & CONTACT                                        -->
+      <!-- ================================================================= -->
+      <section id="contact" class="scroll-mt-28 bg-light-surface-container-low dark:bg-dark-surface-container-low px-page-margin md:px-gutter-lg py-section">
+        <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-balance" data-design-text-token="headline-lg">
+              About Nivesh by Radhe
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Started in Kanpur, Uttar Pradesh to help families understand insurance and long-term savings without pressure, jargon, or fear.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-start">
+            <!-- Regulatory Transparency Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Regulatory Transparency &amp; Current Status</h3>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Pre-Licence Financial Education Platform</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                We believe trust begins with complete honesty. Nivesh by Radhe is currently an independent educational initiative. We do not yet hold an LIC Agent Code or an AMFI ARN, and we are not a SEBI-registered Investment Adviser.
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                We are in the process of completing official NISM and IC-38 licensing requirements. Until then, we provide only educational explanations, calculators, and policy reminder support.
+              </p>
+            </article>
+
+            <!-- Local Contact Form -->
+            <form id="contact-form" class="bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">Send a Message</h3>
+                <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Serving Kanpur, Uttar Pradesh &amp; nearby areas.</p>
+              </header>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Full Name</span>
+                <input type="text" required placeholder="Enter your name" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Mobile Number</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-[20px]" aria-hidden="true">call</span>
+                  <input type="tel" required placeholder="10-digit mobile number" inputmode="numeric" class="w-full min-h-[44px] pl-11 pr-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Your City / Area</span>
+                <select class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <option>Kanpur</option>
+                  <option>Unnao</option>
+                  <option>Lucknow</option>
+                  <option>Hamirpur</option>
+                  <option>Banda</option>
+                  <option>Other Uttar Pradesh</option>
+                </select>
+              </label>
+
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:opacity-90">
+                <span data-design-text-token="label-lg">Send Message</span>
+              </button>
+
+              <div id="contact-confirm" hidden class="p-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-body-md">
+                <span data-design-text-token="body-md">Thank you for reaching out. Radhe will reply via phone or WhatsApp soon.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container border-t border-transparent dark:border-dark-outline-variant px-page-margin md:px-gutter-lg py-gutter-xl mt-auto">
+      <div class="max-w-5xl mx-auto flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-lg text-light-on-primary dark:text-dark-on-primary-container" data-design-text-token="title-lg">Nivesh by Radhe</span>
+          <span class="font-label text-label-sm text-light-on-primary-container dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Kanpur, Uttar Pradesh</span>
+        </div>
+        <div class="p-gutter-md rounded bg-light-primary-container dark:bg-dark-surface-container-low">
+          <p class="font-label text-label-sm text-light-on-primary-container dark:text-dark-on-surface-variant text-pretty" data-design-text-token="label-sm">
+            Disclaimer: Nivesh by Radhe is an independent financial education and awareness platform. We are not a SEBI-registered Investment Adviser, nor do we currently hold an LIC Agent Code or AMFI ARN. Nothing on this website is investment advice, a stock tip, or a solicitation to buy any financial product. Mutual fund investments are subject to market risks. Market data is delayed and for educational awareness only.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-x-gutter-md gap-y-gutter-xs">
+          <a href="#home" class="font-label text-label-sm text-light-on-primary dark:text-dark-on-primary-container underline" data-design-text-token="label-sm">Home</a>
+          <a href="#learn" class="font-label text-label-sm text-light-on-primary dark:text-dark-on-primary-container underline" data-design-text-token="label-sm">Learn</a>
+          <a href="#goals" class="font-label text-label-sm text-light-on-primary dark:text-dark-on-primary-container underline" data-design-text-token="label-sm">Goals</a>
+          <a href="#calculators" class="font-label text-label-sm text-light-on-primary dark:text-dark-on-primary-container underline" data-design-text-token="label-sm">Calculators</a>
+          <a href="#reminders" class="font-label text-label-sm text-light-on-primary dark:text-dark-on-primary-container underline" data-design-text-token="label-sm">Reminders</a>
+          <a href="#contact" class="font-label text-label-sm text-light-on-primary dark:text-dark-on-primary-container underline" data-design-text-token="label-sm">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Sticky Mobile WhatsApp Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-sm">
+      <div class="max-w-5xl mx-auto">
+        <a href="https://wa.me/919000000000?text=Namaste%20Radhe%2C%20I%20have%20a%20question%20about%20family%20savings." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-whatsapp text-on-whatsapp font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg">Chat on WhatsApp (Hindi / Bundelkhandi)</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // 1. Theme Toggle
+      var btn = document.getElementById('theme-toggle');
+      var icon = document.getElementById('theme-toggle-icon');
+      var label = document.getElementById('theme-toggle-label');
+      function syncThemeUI() {
+        var isDark = document.documentElement.classList.contains('dark');
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (label) label.textContent = isDark ? 'Light' : 'Dark';
+        if (btn) btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      syncThemeUI();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try { localStorage.setItem('nivesh-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          syncThemeUI();
+        });
+      }
+
+      // 2. Scoped Tabs Switching (independent for Learn & Calculators)
+      var ACTIVE_WITH_ICON = 'inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change';
+      var INACTIVE_WITH_ICON = 'inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-sm py-gutter-xs rounded bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high';
+      var ACTIVE_HORIZONTAL = 'min-h-[44px] px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change';
+      var INACTIVE_HORIZONTAL = 'min-h-[44px] px-gutter-sm py-gutter-xs rounded bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high';
+
+      document.querySelectorAll('[data-component-type="tabs"]').forEach(function (group) {
+        var isWithIcon = group.getAttribute('data-component-variant') === 'with-icon';
+        var tabs = group.querySelectorAll('[role="tab"]');
+        var panels = group.querySelectorAll('[role="tabpanel"]');
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var targetId = tab.getAttribute('aria-controls');
+            tabs.forEach(function (t) {
+              var active = t === tab;
+              t.setAttribute('aria-selected', active ? 'true' : 'false');
+              t.setAttribute('tabindex', active ? '0' : '-1');
+              t.className = isWithIcon
+                ? (active ? ACTIVE_WITH_ICON : INACTIVE_WITH_ICON)
+                : (active ? ACTIVE_HORIZONTAL : INACTIVE_HORIZONTAL);
+            });
+            panels.forEach(function (p) {
+              if (p.id === targetId) p.removeAttribute('hidden');
+              else p.setAttribute('hidden', '');
+            });
+          });
+        });
+      });
+
+      // Goal links that open a specific calculator tab
+      document.querySelectorAll('[data-open-calc]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var tabId = link.getAttribute('data-open-calc');
+          var targetTab = document.getElementById(tabId);
+          if (targetTab) targetTab.click();
+        });
+      });
+
+      // 3. Nav active state on click
+      var navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.forEach(function (l) {
+            var active = l === link;
+            l.className = active
+              ? 'nav-link font-label text-label-sm text-light-primary dark:text-dark-primary underline underline-offset-4 py-gutter-xs'
+              : 'nav-link font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary py-gutter-xs';
+          });
+        });
+      });
+
+      // 4. Calculators
+      function formatINR(num) {
+        return 'Rs. ' + Math.round(num).toLocaleString('en-IN');
+      }
+
+      document.getElementById('calc-sip-btn').addEventListener('click', function () {
+        var p = parseFloat(document.getElementById('sip-monthly').value) || 0;
+        var years = parseFloat(document.getElementById('sip-years').value) || 1;
+        var rate = parseFloat(document.getElementById('sip-rate').value) || 0;
+        var n = years * 12;
+        var r = rate / 12 / 100;
+        var invested = p * n;
+        var total = r > 0 ? p * ((Math.pow(1 + r, n) - 1) / r) * (1 + r) : invested;
+        document.getElementById('sip-invested').textContent = formatINR(invested);
+        document.getElementById('sip-total').textContent = formatINR(total);
+      });
+
+      document.getElementById('calc-edu-btn').addEventListener('click', function () {
+        var cost = parseFloat(document.getElementById('edu-cost').value) || 0;
+        var years = parseFloat(document.getElementById('edu-years').value) || 1;
+        var inf = parseFloat(document.getElementById('edu-inf').value) || 0;
+        var futureCost = cost * Math.pow(1 + inf / 100, years);
+        var n = years * 12;
+        var r = 10 / 12 / 100;
+        var monthlySip = futureCost / (((Math.pow(1 + r, n) - 1) / r) * (1 + r));
+        document.getElementById('edu-future').textContent = formatINR(futureCost);
+        document.getElementById('edu-sip').textContent = formatINR(monthlySip);
+      });
+
+      document.getElementById('calc-ret-btn').addEventListener('click', function () {
+        var exp = parseFloat(document.getElementById('ret-exp').value) || 0;
+        var years = parseFloat(document.getElementById('ret-years').value) || 1;
+        var futureMonthly = exp * Math.pow(1.06, years);
+        var corpus = futureMonthly * 12 * 20;
+        document.getElementById('ret-monthly').textContent = formatINR(futureMonthly);
+        document.getElementById('ret-corpus').textContent = formatINR(corpus);
+      });
+
+      // 5. Forms
+      document.getElementById('reminder-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('reminder-confirm').removeAttribute('hidden');
+      });
+      document.getElementById('booking-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('booking-confirm').removeAttribute('hidden');
+      });
+      document.getElementById('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('contact-confirm').removeAttribute('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>
