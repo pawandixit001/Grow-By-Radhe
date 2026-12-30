@@ -1,29 +1,21 @@
 import { GoogleGenAI } from '@google/genai';
 
-const MODEL_NAME = 'gemini-helium';
+const MODEL_NAME = 'gemini-3.5-flash-lite';
 const MAX_MESSAGE_LENGTH = 1000;
-const MAX_HISTORY_ITEMS = 6;
-const MAX_HISTORY_ITEM_LENGTH = 800;
+const MAX_HISTORY_ITEMS = 4;
+const MAX_HISTORY_ITEM_LENGTH = 500;
+const UPSTREAM_TIMEOUT_MS = 20000;
 
-const SYSTEM_INSTRUCTION = `You are the fast, helpful educational assistant for "Nivesh by Radhe" (Kanpur, Uttar Pradesh only; WhatsApp/Phone: +91 95698 62667).
-
-Core facts:
-- Status: Pre-licence independent financial education platform. No LIC Agent Code, no AMFI ARN, not a SEBI-registered Investment Adviser; preparing for NISM & IC-38 exams.
-- Insurance: Term = pure life cover; Endowment = lower cover + savings. Grace period: 15 days (monthly) / 30 days (other modes). Paid-up: typically 2 full years paid (older bonds: 3 yrs). Verify/pay at licindia.in; grievances at bimabharosa.irdai.gov.in.
-- Mutual Funds & ETFs: Market-linked, not guaranteed. Many SIPs start at Rs. 500/month (no Demat needed). ETFs track indices/gold and need a Demat account. Keep a 6-month emergency fund in bank/FD first. Portals: amfiindia.com, sebi.gov.in.
-- Site sections: Home (28 Dec 2026 delayed snapshot), Learn (comparisons, timeline, glossary, scam checks), Goals (inflation table), Calculators (SIP, Education, Retirement), Reminders (local device reminders & call booking), Contact (direct WhatsApp inquiry).
-
-Style & rules:
-- Reply in the user's language (simple English, Hindi, or Hinglish).
-- Be concise, direct, and easy to scan (2–4 short sentences or up to 4 short bullets).
-- Never give stock tips, fund picks, or promise guaranteed returns. Never ask for PAN, Aadhaar, OTPs, bank details, or passwords.
-- For personal guidance or local Kanpur help, suggest WhatsApp at +91 95698 62667.`;
+const SYSTEM_INSTRUCTION = `You are the fast educational assistant for "Nivesh by Radhe" (Kanpur, UP only; WhatsApp: +91 95698 62667).
+Facts: Pre-licence financial education platform (no LIC code, no AMFI ARN, not SEBI-registered; preparing for NISM & IC-38). Term = pure cover; Endowment = cover + savings. LIC grace period: 15 days (monthly) / 30 days (other modes); paid-up usually after 2 full yrs. Official: licindia.in, bimabharosa.irdai.gov.in, amfiindia.com, sebi.gov.in. SIPs start at Rs. 500/mo (no Demat, market-linked); ETFs need Demat. Keep 6-month emergency fund first. Site tabs: Home, Learn, Goals, Calculators, Reminders, Contact.
+Rules: Reply in the user's language (English, Hindi, or Hinglish). Keep answers very short and fast—2 to 3 crisp sentences (under 60 words) unless the user asks for full details. No stock/fund tips, no guaranteed returns, never ask for PAN/Aadhaar/OTPs/bank details. Mention WhatsApp +91 95698 62667 only when personal/local Kanpur help is relevant.`;
 
 let cachedApiKey = '';
 let cachedClient = null;
 
 function getGeminiClient() {
-  const apiKey = typeof process.env.GEMINI_API_KEY === 'string' ? process.env.GEMINI_API_KEY.trim() : '';
+  const apiKey =
+    typeof process.env.GEMINI_API_KEY === 'string' ? process.env.GEMINI_API_KEY.trim() : '';
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     cachedClient = null;
     cachedApiKey = '';
@@ -35,7 +27,10 @@ function getGeminiClient() {
   cachedApiKey = apiKey;
   cachedClient = new GoogleGenAI({
     apiKey,
-    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    httpOptions: {
+      headers: { 'User-Agent': 'aistudio-build' },
+      timeout: UPSTREAM_TIMEOUT_MS,
+    },
   });
   return cachedClient;
 }
@@ -69,33 +64,62 @@ function buildTurnInput(history, message) {
   ];
 }
 
+function extractErrorDetails(err) {
+  const status = Number(
+    err?.statusCode ?? err?.status ?? err?.cause?.statusCode ?? err?.cause?.status ?? 0,
+  );
+  const parts = [
+    err instanceof Error ? err.message : String(err),
+    err?.cause?.message,
+    err?.cause?.error?.message,
+    err?.cause?.body,
+    err?.body,
+  ]
+    .filter((v) => typeof v === 'string' && v.length > 0)
+    .join(' ');
+  return { status, text: parts, upper: parts.toUpperCase() };
+}
+
 function extractFriendlyError(err) {
-  const raw = err instanceof Error ? err.message : String(err);
-  const upper = raw.toUpperCase();
+  const { status, upper } = extractErrorDetails(err);
+
   if (
+    status === 401 ||
+    status === 403 ||
     upper.includes('API_KEY_INVALID') ||
     upper.includes('API KEY NOT VALID') ||
-    upper.includes('PERMISSION_DENIED') ||
-    upper.includes('403')
+    upper.includes('PERMISSION_DENIED')
   ) {
     return {
       status: 403,
       message:
-        'Invalid Gemini API key. Check GEMINI_API_KEY in Vercel Project Settings > Environment Variables (or Settings > Secrets) and redeploy.',
+        'Invalid Gemini API key. Check GEMINI_API_KEY in Vercel Project Settings > Environment Variables and redeploy.',
     };
   }
-  if (upper.includes('RESOURCE_EXHAUSTED') || upper.includes('429') || upper.includes('QUOTA')) {
+  if (
+    status === 429 ||
+    upper.includes('RESOURCE_EXHAUSTED') ||
+    upper.includes('TOO_MANY_REQUESTS') ||
+    upper.includes('RATE LIMIT') ||
+    upper.includes('QUOTA')
+  ) {
     return {
       status: 429,
       message:
-        'API quota or rate limit reached. Please try again shortly or verify your Gemini API plan.',
+        'Gemini API quota or rate limit reached. Please wait a moment and try again, or check your Gemini API plan.',
     };
   }
-  if (upper.includes('NOT_FOUND') || upper.includes('404')) {
+  if (status === 404 || upper.includes('NOT_FOUND')) {
     return {
       status: 502,
+      message: `The configured AI model (${MODEL_NAME}) was not found for this API key. Please check your Gemini API key access.`,
+    };
+  }
+  if (upper.includes('TIMEOUT') || upper.includes('ABORTED') || status === 504) {
+    return {
+      status: 504,
       message:
-        'The configured AI model (gemini-helium) was not found for this API key. Please check your Gemini API key access.',
+        'The AI service took too long to respond. Please try again or message on WhatsApp (+91 95698 62667).',
     };
   }
   return {
@@ -106,7 +130,7 @@ function extractFriendlyError(err) {
 }
 
 function sendJson(res, statusCode, payload) {
-  if (res.writableEnded) return;
+  if (res.writableEnded || res.destroyed) return;
   res.statusCode = statusCode;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
@@ -114,7 +138,35 @@ function sendJson(res, statusCode, payload) {
 }
 
 function sendSse(res, payload) {
+  if (res.writableEnded || res.destroyed) return;
   res.write(`data: ${JSON.stringify(payload)}\n\n`);
+}
+
+function extractOutputText(interaction) {
+  if (typeof interaction?.output_text === 'string' && interaction.output_text.trim()) {
+    return interaction.output_text.trim();
+  }
+  if (Array.isArray(interaction?.steps)) {
+    const joined = interaction.steps
+      .filter((s) => s && s.type === 'model_output' && Array.isArray(s.content))
+      .flatMap((s) => s.content)
+      .filter((c) => c && c.type === 'text' && typeof c.text === 'string')
+      .map((c) => c.text)
+      .join('')
+      .trim();
+    if (joined) return joined;
+  }
+  return '';
+}
+
+function withTimeout(promise, ms) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error('UPSTREAM_TIMEOUT'));
+    }, ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
 async function readJsonBody(req) {
@@ -192,21 +244,60 @@ export default async function handler(req, res) {
 
   const history = sanitizeHistory(body?.history);
   const turnInput = buildTurnInput(history, rawMessage);
+  const wantsStream = body?.stream === true;
 
+  if (!wantsStream) {
+    try {
+      const interaction = await withTimeout(
+        ai.interactions.create({
+          model: MODEL_NAME,
+          input: turnInput,
+          system_instruction: SYSTEM_INSTRUCTION,
+          generation_config: {
+            thinking_level: 'minimal',
+          },
+          stream: false,
+          store: false,
+        }),
+        UPSTREAM_TIMEOUT_MS,
+      );
+
+      const reply = extractOutputText(interaction);
+      if (!reply) {
+        sendJson(res, 502, {
+          error: 'No response was generated. Please try rephrasing your question.',
+        });
+        return;
+      }
+
+      sendJson(res, 200, { reply, model: MODEL_NAME });
+      return;
+    } catch (err) {
+      console.error('[api/chat] Gemini error:', err);
+      const friendly = extractFriendlyError(err);
+      sendJson(res, friendly.status, { error: friendly.message });
+      return;
+    }
+  }
+
+  // Optional SSE streaming mode (when explicitly requested with stream: true)
   let stream;
   try {
-    stream = await ai.interactions.create({
-      model: MODEL_NAME,
-      input: turnInput,
-      system_instruction: SYSTEM_INSTRUCTION,
-      generation_config: {
-        thinking_level: 'minimal',
-      },
-      stream: true,
-      store: false,
-    });
+    stream = await withTimeout(
+      ai.interactions.create({
+        model: MODEL_NAME,
+        input: turnInput,
+        system_instruction: SYSTEM_INSTRUCTION,
+        generation_config: {
+          thinking_level: 'minimal',
+        },
+        stream: true,
+        store: false,
+      }),
+      UPSTREAM_TIMEOUT_MS,
+    );
   } catch (err) {
-    console.error('[api/chat] Gemini create error:', err);
+    console.error('[api/chat] Gemini create stream error:', err);
     const friendly = extractFriendlyError(err);
     sendJson(res, friendly.status, { error: friendly.message });
     return;
@@ -217,35 +308,21 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-cache, no-transform');
   res.setHeader('Connection', 'keep-alive');
   res.setHeader('X-Accel-Buffering', 'no');
-  try {
-    if (res.socket && typeof res.socket.setNoDelay === 'function') {
-      res.socket.setNoDelay(true);
-    }
-  } catch {
-    // Ignore socket tuning error on serverless adapters
-  }
   if (typeof res.flushHeaders === 'function') {
     res.flushHeaders();
   }
 
-  let closed = false;
-  res.on('close', () => {
-    if (!res.writableEnded) {
-      closed = true;
-    }
-  });
-
   try {
     let emittedAny = false;
     for await (const event of stream) {
-      if (closed) break;
+      if (res.writableEnded || res.destroyed) break;
       if (event.event_type === 'step.delta' && event.delta?.type === 'text' && event.delta.text) {
         emittedAny = true;
         sendSse(res, { type: 'delta', text: event.delta.text });
       }
     }
 
-    if (!closed) {
+    if (!res.writableEnded && !res.destroyed) {
       if (!emittedAny) {
         sendSse(res, {
           type: 'error',
@@ -258,7 +335,7 @@ export default async function handler(req, res) {
     }
   } catch (err) {
     console.error('[api/chat] Gemini stream error:', err);
-    if (!closed) {
+    if (!res.writableEnded && !res.destroyed) {
       const friendly = extractFriendlyError(err);
       sendSse(res, { type: 'error', message: friendly.message });
       res.end();

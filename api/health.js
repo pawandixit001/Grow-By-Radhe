@@ -10,6 +10,8 @@ export default function handler(_req, res) {
     JSON.stringify({
       ok: true,
       hasGeminiKey,
+      model: 'gemini-3.5-flash-lite',
+      mode: 'json+sse',
       node: process.version,
     }),
   );

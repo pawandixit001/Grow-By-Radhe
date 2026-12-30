@@ -85,9 +85,17 @@ export function ChatAssistant() {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
+  const warmedRef = useRef(false);
+
   useEffect(() => {
     if (isOpen) {
       inputRef.current?.focus();
+      if (!warmedRef.current) {
+        warmedRef.current = true;
+        void fetch('/api/health', { method: 'GET', cache: 'no-store' }).catch(() => {
+          // Ignore warm-up error; main chat request reports real errors
+        });
+      }
     }
   }, [isOpen]);
 
@@ -131,8 +139,8 @@ export function ChatAssistant() {
 
     const historyPayload = messages
       .filter((m) => !m.error && m.text.trim().length > 0)
-      .slice(-6)
-      .map((m) => ({ role: m.role, text: m.text.slice(0, 800) }));
+      .slice(-4)
+      .map((m) => ({ role: m.role, text: m.text.slice(0, 500) }));
 
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
@@ -156,30 +164,45 @@ export function ChatAssistant() {
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: trimmed, history: historyPayload }),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          message: trimmed,
+          history: historyPayload,
+          stream: false,
+        }),
         signal: controller.signal,
       });
 
       const contentType = response.headers.get('content-type') || '';
 
+      if (contentType.includes('application/json')) {
+        const data = await response.json().catch(() => null);
+        if (response.ok && typeof data?.reply === 'string' && data.reply.trim()) {
+          setMessages((prev) =>
+            prev.map((m) => (m.id === assistantId ? { ...m, text: data.reply } : m)),
+          );
+          return;
+        }
+        const errorMessage =
+          typeof data?.error === 'string' && data.error.trim()
+            ? data.error
+            : `Unable to connect to the assistant (HTTP ${response.status}). Please try again.`;
+        setMessages((prev) =>
+          prev.map((m) => (m.id === assistantId ? { ...m, text: errorMessage, error: true } : m)),
+        );
+        return;
+      }
+
       if (!response.ok || !contentType.includes('text/event-stream')) {
-        let errorMessage =
+        const errorMessage =
           response.status === 404
             ? 'Chat API route (/api/chat) was not found on this deployment. Check Vercel deployment logs and /api/health.'
             : contentType.includes('text/html')
               ? 'The /api/chat route returned HTML instead of the chat API. Make sure the latest vercel.json is deployed on Vercel.'
               : `Unable to connect to the assistant (HTTP ${response.status}). Please try again.`;
-        try {
-          if (contentType.includes('application/json')) {
-            const data = await response.json();
-            if (typeof data?.error === 'string' && data.error.trim()) {
-              errorMessage = data.error;
-            }
-          }
-        } catch {
-          // Keep status-specific error message
-        }
         setMessages((prev) =>
           prev.map((m) => (m.id === assistantId ? { ...m, text: errorMessage, error: true } : m)),
         );
