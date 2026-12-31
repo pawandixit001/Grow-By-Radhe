@@ -1,4 +1,4 @@
-import { MessageCircle } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import type { NavSectionId } from '../utils/finance';
 
 interface FooterProps {
@@ -56,10 +56,10 @@ export function Footer({ onSelectSection }: FooterProps) {
             href="https://wa.me/919569862667?text=Namaste%20Radhe%2C%20I%20have%20a%20question%20about%20family%20savings."
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-whatsapp text-on-whatsapp font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 whitespace-nowrap"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-md bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#09554C]/40 dark:border-white/15 shadow-sm hover:shadow font-label text-[14px] font-semibold tracking-[0.01em] transition-all duration-150 active:scale-[0.98] whitespace-nowrap"
           >
-            <MessageCircle className="w-[20px] h-[20px] shrink-0" aria-hidden="true" />
-            <span>Chat on WhatsApp (Hindi / Bundelkhandi)</span>
+            <WhatsAppIcon className="w-[18px] h-[18px] shrink-0" />
+            <span>Message on WhatsApp</span>
           </a>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -42,9 +43,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 href="https://wa.me/919569862667"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-5 py-2 rounded bg-whatsapp text-on-whatsapp font-label text-label-sm font-semibold inline-flex items-center justify-center"
+                className="min-h-[44px] px-5 py-2 rounded-md bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#09554C]/40 dark:border-white/15 shadow-sm hover:shadow font-label text-label-sm font-semibold tracking-[0.01em] transition-all duration-150 inline-flex items-center justify-center gap-2"
               >
-                WhatsApp +91 95698 62667
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span>WhatsApp +91 95698 62667</span>
               </a>
             </div>
           </div>

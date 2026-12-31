@@ -2,12 +2,12 @@ import {
   CalendarClock,
   CheckCircle2,
   Lock,
-  MessageCircle,
   Phone,
   ShieldCheck,
   Trash2,
 } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { isValidIndianMobile, normalizeDigits } from '../utils/finance';
 
 type PaymentFrequency = 'Yearly' | 'Half-Yearly' | 'Quarterly' | 'Monthly';
@@ -408,9 +408,9 @@ export function RemindersSection() {
                     href={reminderWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-gutter-md py-2 min-h-[40px] rounded bg-whatsapp text-on-whatsapp font-label text-label-sm font-semibold hover:opacity-90 transition-opacity self-start"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-md bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#09554C]/40 dark:border-white/15 shadow-sm hover:shadow font-label text-label-sm font-semibold tracking-[0.01em] transition-all duration-150 active:scale-[0.98] self-start"
                   >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
                     <span>Confirm on WhatsApp</span>
                   </a>
                 </div>
@@ -636,9 +636,9 @@ export function RemindersSection() {
                   href={bookingWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-gutter-md py-2 min-h-[40px] rounded bg-whatsapp text-on-whatsapp font-label text-label-sm font-semibold hover:opacity-90 transition-opacity self-start"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-md bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#09554C]/40 dark:border-white/15 shadow-sm hover:shadow font-label text-label-sm font-semibold tracking-[0.01em] transition-all duration-150 active:scale-[0.98] self-start"
                 >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>Send Details on WhatsApp</span>
                 </a>
               </div>

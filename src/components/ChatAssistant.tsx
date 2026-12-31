@@ -1,11 +1,12 @@
 import {
-  MessageCircle,
+  Globe,
   MessageSquareText,
   RotateCcw,
   Send,
   Square,
   X,
 } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import {
   useEffect,
   useRef,
@@ -29,6 +30,36 @@ const STARTER_PROMPTS = [
   'How much emergency fund should a family keep?',
 ];
 
+const LANGUAGE_STORAGE_KEY = 'nivesh_chat_lang';
+
+const CHAT_LANGUAGES: { value: string; label: string }[] = [
+  { value: 'auto', label: 'Auto-detect (Any language)' },
+  { value: 'English', label: 'English' },
+  { value: 'Hindi', label: 'हिन्दी (Hindi)' },
+  { value: 'Hinglish', label: 'Hinglish' },
+  { value: 'Bengali', label: 'বাংলা (Bengali)' },
+  { value: 'Marathi', label: 'मराठी (Marathi)' },
+  { value: 'Tamil', label: 'தமிழ் (Tamil)' },
+  { value: 'Telugu', label: 'తెలుగు (Telugu)' },
+  { value: 'Gujarati', label: 'ગુજરાતી (Gujarati)' },
+  { value: 'Kannada', label: 'ಕನ್ನಡ (Kannada)' },
+  { value: 'Malayalam', label: 'മലയാളം (Malayalam)' },
+  { value: 'Punjabi', label: 'ਪੰਜਾਬੀ (Punjabi)' },
+  { value: 'Urdu', label: 'اردو (Urdu)' },
+  { value: 'Odia', label: 'ଓଡ଼ିଆ (Odia)' },
+  { value: 'Assamese', label: 'অসমীয়া (Assamese)' },
+  { value: 'Nepali', label: 'नेपाली (Nepali)' },
+  { value: 'Spanish', label: 'Español (Spanish)' },
+  { value: 'French', label: 'Français (French)' },
+  { value: 'German', label: 'Deutsch (German)' },
+  { value: 'Arabic', label: 'العربية (Arabic)' },
+  { value: 'Portuguese', label: 'Português (Portuguese)' },
+  { value: 'Russian', label: 'Русский (Russian)' },
+  { value: 'Chinese', label: '中文 (Chinese)' },
+  { value: 'Japanese', label: '日本語 (Japanese)' },
+  { value: 'Korean', label: '한국어 (Korean)' },
+];
+
 function renderInlineBold(line: string, keyPrefix: string): ReactNode[] {
   const parts = line.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
@@ -46,7 +77,7 @@ function renderInlineBold(line: string, keyPrefix: string): ReactNode[] {
 function FormattedMessage({ text }: { text: string }) {
   const blocks = text.split(/\n{2,}/);
   return (
-    <div className="flex flex-col gap-2 text-[14px] leading-[22px] break-words">
+    <div dir="auto" className="flex flex-col gap-2 text-[14px] leading-[22px] break-words">
       {blocks.map((block, bIdx) => {
         const lines = block.split('\n').filter((l) => l.trim().length > 0);
         const isList = lines.length > 0 && lines.every((l) => /^\s*[-*•]\s+/.test(l));
@@ -81,6 +112,13 @@ export function ChatAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
+  const [language, setLanguage] = useState<string>(() => {
+    try {
+      return window.localStorage.getItem(LANGUAGE_STORAGE_KEY) || 'auto';
+    } catch {
+      return 'auto';
+    }
+  });
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -171,6 +209,7 @@ export function ChatAssistant() {
         body: JSON.stringify({
           message: trimmed,
           history: historyPayload,
+          language,
           stream: false,
         }),
         signal: controller.signal,
@@ -361,7 +400,7 @@ export function ChatAssistant() {
                 Nivesh by Radhe Assistant
               </div>
               <div className="font-label text-[12px] leading-[16px] text-light-on-primary-container dark:text-dark-on-surface-variant truncate">
-                Educational Q&amp;A · Hindi &amp; English
+                Educational Q&amp;A · Any Language
               </div>
             </div>
             <div className="flex items-center gap-1 shrink-0">
@@ -387,6 +426,37 @@ export function ChatAssistant() {
             </div>
           </header>
 
+          {/* Language Selector Bar */}
+          <div className="px-gutter-md py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container flex items-center justify-between gap-2 shrink-0">
+            <label
+              htmlFor="chat-language-select"
+              className="inline-flex items-center gap-1.5 font-label text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap"
+            >
+              <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Reply language</span>
+            </label>
+            <select
+              id="chat-language-select"
+              value={language}
+              onChange={(e) => {
+                const next = e.target.value;
+                setLanguage(next);
+                try {
+                  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
+                } catch {
+                  // Ignore storage quota / privacy mode errors
+                }
+              }}
+              className="max-w-[195px] px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-background text-[12px] font-label text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:outline-none"
+            >
+              {CHAT_LANGUAGES.map((lang) => (
+                <option key={lang.value} value={lang.value}>
+                  {lang.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
           {/* Messages Body */}
           <div
             ref={scrollRef}
@@ -399,7 +469,7 @@ export function ChatAssistant() {
                     Namaste. How can I help?
                   </h3>
                   <p className="font-body text-[14px] leading-[21px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    Ask any question about LIC policies, mutual fund SIPs, ETFs, goal planning, or Nivesh by Radhe in simple English, Hindi, or Hinglish.
+                    Ask any question about LIC policies, mutual fund SIPs, ETFs, goal planning, or Nivesh by Radhe in any language — replies match your language automatically or follow your selection above.
                   </p>
                 </div>
 
@@ -451,12 +521,13 @@ export function ChatAssistant() {
             <div className="flex items-end gap-gutter-xs">
               <textarea
                 ref={inputRef}
+                dir="auto"
                 rows={1}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 maxLength={1500}
-                placeholder="Ask a question in English or Hindi…"
+                placeholder="Ask a question in any language…"
                 className="flex-1 min-h-[44px] max-h-24 px-gutter-sm py-2.5 rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface-container-low text-[14px] text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/75 dark:placeholder:text-dark-on-surface-variant/75 focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary resize-none"
               />
               {isStreaming ? (
@@ -486,9 +557,9 @@ export function ChatAssistant() {
                 href={escalationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-light-primary dark:text-dark-primary font-semibold hover:underline underline-offset-2 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 text-whatsapp dark:text-[#4ADEB8] font-semibold hover:underline underline-offset-2 whitespace-nowrap shrink-0"
               >
-                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
                 <span>WhatsApp Radhe</span>
               </a>
             </div>

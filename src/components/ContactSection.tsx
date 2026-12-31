@@ -3,11 +3,11 @@ import {
   ExternalLink,
   Globe,
   MapPin,
-  MessageCircle,
   Phone,
   ShieldCheck,
 } from 'lucide-react';
 import { useState, type FormEvent, type MouseEvent } from 'react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { isValidIndianMobile, normalizeDigits } from '../utils/finance';
 
 const CITIES = ['Kanpur, Uttar Pradesh'];
@@ -399,9 +399,9 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleWhatsAppClick}
-                className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-whatsapp text-on-whatsapp font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[46px] rounded-md bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#09554C]/40 dark:border-white/15 shadow-sm hover:shadow font-label text-[15px] font-semibold tracking-[0.01em] transition-all duration-150 active:scale-[0.98] whitespace-nowrap"
               >
-                <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <WhatsAppIcon className="w-[18px] h-[18px] shrink-0" />
                 <span>Send Message on WhatsApp</span>
               </a>
               <p className="font-label text-[12px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -424,9 +424,9 @@ export function ContactSection() {
                   href={whatsAppHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-gutter-md py-2 min-h-[40px] rounded bg-whatsapp text-on-whatsapp font-label text-label-sm font-semibold hover:opacity-90 transition-opacity self-start"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-md bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#09554C]/40 dark:border-white/15 shadow-sm hover:shadow font-label text-label-sm font-semibold tracking-[0.01em] transition-all duration-150 active:scale-[0.98] self-start"
                 >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>Open WhatsApp Again</span>
                 </a>
               </div>

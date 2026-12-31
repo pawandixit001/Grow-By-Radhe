@@ -1,4 +1,5 @@
-import { MessageCircle, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import type { NavSectionId } from '../utils/finance';
 
 interface HeaderProps {
@@ -53,9 +54,10 @@ export function Header({ isDark, onToggleTheme, activeSection, onSelectSection }
             href="https://wa.me/919569862667?text=Namaste%20Radhe%2C%20I%20want%20to%20understand%20savings%20and%20insurance."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[44px] rounded bg-whatsapp text-on-whatsapp font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 whitespace-nowrap shrink-0"
+            aria-label="Message Nivesh by Radhe on WhatsApp"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[42px] rounded-md bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp border border-[#09554C]/40 dark:border-white/15 shadow-sm hover:shadow font-label text-[14px] font-semibold tracking-[0.01em] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0"
           >
-            <MessageCircle className="w-[18px] h-[18px]" aria-hidden="true" />
+            <WhatsAppIcon className="w-[17px] h-[17px] shrink-0" />
             <span>WhatsApp</span>
           </a>
         </div>

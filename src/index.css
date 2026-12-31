@@ -3,8 +3,9 @@
 
 @theme {
   /* Brand & semantic colors */
-  --color-whatsapp: #128C7E;
-  --color-on-whatsapp: #121212;
+  --color-whatsapp: #0E7468;
+  --color-whatsapp-hover: #0A5D53;
+  --color-on-whatsapp: #FFFFFF;
   --color-positive: #15803D;
   --color-negative: #B91C1C;
   --color-positive-dark: #4ADE80;

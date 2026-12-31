@@ -4,11 +4,13 @@ const MODEL_NAME = 'gemini-3.5-flash-lite';
 const MAX_MESSAGE_LENGTH = 1000;
 const MAX_HISTORY_ITEMS = 4;
 const MAX_HISTORY_ITEM_LENGTH = 500;
+const MAX_LANGUAGE_LENGTH = 40;
 const UPSTREAM_TIMEOUT_MS = 20000;
 
-const SYSTEM_INSTRUCTION = `You are the fast educational assistant for "Nivesh by Radhe" (Kanpur, UP only; WhatsApp: +91 95698 62667).
+const SYSTEM_INSTRUCTION = `You are the fast, multilingual educational assistant for "Nivesh by Radhe" (Kanpur, UP only; WhatsApp: +91 95698 62667).
 Facts: Pre-licence financial education platform (no LIC code, no AMFI ARN, not SEBI-registered; preparing for NISM & IC-38). Term = pure cover; Endowment = cover + savings. LIC grace period: 15 days (monthly) / 30 days (other modes); paid-up usually after 2 full yrs. Official: licindia.in, bimabharosa.irdai.gov.in, amfiindia.com, sebi.gov.in. SIPs start at Rs. 500/mo (no Demat, market-linked); ETFs need Demat. Keep 6-month emergency fund first. Site tabs: Home, Learn, Goals, Calculators, Reminders, Contact.
-Rules: Reply in the user's language (English, Hindi, or Hinglish). Keep answers very short and fast—2 to 3 crisp sentences (under 60 words) unless the user asks for full details. No stock/fund tips, no guaranteed returns, never ask for PAN/Aadhaar/OTPs/bank details. Mention WhatsApp +91 95698 62667 only when personal/local Kanpur help is relevant.`;
+Language: You fluently understand and reply in ANY language worldwide (English, Hindi, Hinglish, all Indian regional languages, and all international languages). Always detect and reply in the exact same language and script the user writes in, unless a specific output language is explicitly requested. Keep official URLs, acronyms (LIC, SIP, ETF, IRDAI, SEBI, AMFI), and +91 95698 62667 accurate.
+Rules: Keep answers very short and fast—2 to 3 crisp sentences (under 60 words) unless asked for full details. No stock/fund tips, no guaranteed returns, never ask for PAN/Aadhaar/OTPs/bank details. Mention WhatsApp +91 95698 62667 only when personal/local Kanpur help is relevant.`;
 
 let cachedApiKey = '';
 let cachedClient = null;
@@ -49,6 +51,21 @@ function sanitizeHistory(raw) {
     }
   }
   return cleaned;
+}
+
+function sanitizeLanguage(raw) {
+  if (typeof raw !== 'string') return 'auto';
+  const cleaned = raw.trim().slice(0, MAX_LANGUAGE_LENGTH);
+  if (!cleaned || cleaned.toLowerCase() === 'auto') return 'auto';
+  const safe = cleaned.replace(/[^a-zA-Z0-9\s\-()]/g, '').trim();
+  return safe || 'auto';
+}
+
+function buildSystemInstruction(language) {
+  if (!language || language === 'auto') {
+    return SYSTEM_INSTRUCTION;
+  }
+  return `${SYSTEM_INSTRUCTION}\nPreferred output language: ${language}. Reply in ${language} regardless of the input language.`;
 }
 
 function buildTurnInput(history, message) {
@@ -243,6 +260,8 @@ export default async function handler(req, res) {
   }
 
   const history = sanitizeHistory(body?.history);
+  const language = sanitizeLanguage(body?.language);
+  const systemInstruction = buildSystemInstruction(language);
   const turnInput = buildTurnInput(history, rawMessage);
   const wantsStream = body?.stream === true;
 
@@ -252,7 +271,7 @@ export default async function handler(req, res) {
         ai.interactions.create({
           model: MODEL_NAME,
           input: turnInput,
-          system_instruction: SYSTEM_INSTRUCTION,
+          system_instruction: systemInstruction,
           generation_config: {
             thinking_level: 'minimal',
           },
@@ -287,7 +306,7 @@ export default async function handler(req, res) {
       ai.interactions.create({
         model: MODEL_NAME,
         input: turnInput,
-        system_instruction: SYSTEM_INSTRUCTION,
+        system_instruction: systemInstruction,
         generation_config: {
           thinking_level: 'minimal',
         },
