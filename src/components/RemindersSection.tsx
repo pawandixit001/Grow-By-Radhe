@@ -11,7 +11,7 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 import { isValidIndianMobile, normalizeDigits } from '../utils/finance';
 
 type PaymentFrequency = 'Yearly' | 'Half-Yearly' | 'Quarterly' | 'Monthly';
-type PreferredLanguage = 'Hindi' | 'Bundelkhandi' | 'Simple English';
+type PreferredLanguage = 'Hindi' | 'Simple English';
 type DiscussionMode = 'Phone Call' | 'WhatsApp Chat' | 'In-Person (Kanpur)';
 
 interface SavedReminder {
@@ -57,7 +57,7 @@ const TOPICS = [
   'Emergency fund & family cover checklist',
 ];
 
-const LANGUAGES: PreferredLanguage[] = ['Hindi', 'Bundelkhandi', 'Simple English'];
+const LANGUAGES: PreferredLanguage[] = ['Hindi', 'Simple English'];
 const MODES: DiscussionMode[] = ['Phone Call', 'WhatsApp Chat', 'In-Person (Kanpur)'];
 const TIME_WINDOWS = [
   'Morning (9:00 AM – 12:00 PM)',
@@ -197,7 +197,7 @@ export function RemindersSection() {
         <div className="flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-xs max-w-2xl">
             <span className="font-label text-label-sm text-light-secondary dark:text-dark-secondary">
-              Free Policy Support · Hindi &amp; Bundelkhandi Calls
+              Free Policy Support · Hindi &amp; Simple English Calls
             </span>
             <h2 className="font-headline text-headline-md md:text-headline-lg text-light-primary dark:text-dark-primary text-balance">
               Premium Reminders &amp; Local Call Booking
